@@ -1,0 +1,47 @@
+project:
+  name: "saas_churn_prediction"
+  version: "1.0.0"
+  random_seed: 42
+  debug: false
+
+paths:
+  data_raw: "data/churn2.csv"
+  models_dir: "models"
+  best_model_path: "models/best_model.pkl"
+  pipeline_path: "models/preprocessing_pipeline.pkl"
+  metrics_path: "models/metrics.json"
+
+data:
+  target_col: "Exited"
+  drop_cols: ["RowNumber", "CustomerId", "Surname"]
+  categorical_cols: ["Geography", "Gender"]
+  test_size: 0.2
+
+training:
+  cv_folds: 5
+  scoring: "roc_auc"
+  smote_sampling_strategy: "auto"
+
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    solver: "lbfgs"
+  
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    n_jobs: -1  # Use all cores
+  
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    n_jobs: -1
+    tree_method: "hist" # CPU optimized
+    eval_metric: "logloss"
+
+api:
+  host: "0.0.0.0"
+  port: 8000

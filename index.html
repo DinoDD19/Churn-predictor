@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Churn Prediction Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1c242c", // Slightly lighter than background-dark for cards
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-white">
+    <div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto overflow-x-hidden pb-6">
+        <!-- Header -->
+        <header
+            class="flex items-center justify-between p-4 sticky top-0 z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary">
+                    <span class="material-symbols-outlined text-2xl">insights</span>
+                </div>
+                <h1 class="text-lg font-bold leading-tight tracking-tight">Churn Predictor</h1>
+            </div>
+            <button
+                class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                <span class="material-symbols-outlined text-slate-500 dark:text-slate-400">settings</span>
+            </button>
+        </header>
+        <!-- Main Content -->
+        <main class="flex-1 px-4 flex flex-col gap-5">
+            <!-- Context Card -->
+            <div
+                class="rounded-xl overflow-hidden bg-surface-dark shadow-sm border border-slate-200 dark:border-slate-800">
+                <div class="relative w-full h-32 bg-primary/20">
+                    <div class="absolute inset-0 bg-gradient-to-r from-background-dark to-transparent opacity-90"></div>
+                    <!-- Abstract data visualization pattern image -->
+                    <div class="absolute inset-0 w-full h-full bg-cover bg-center mix-blend-overlay opacity-40"
+                        data-alt="Abstract data visualization chart pattern"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_6r-9yHp5C_Z4TjdxuH2EF6iOXkqv5FSNIkEpo5WI572jprmHCHZeFGE3Abx0Ue9OIsPE4ZRY8HNi1zbSZq_bYUBHLveuImqifK7NDkhSUvhiY4XTeML2tD0ThQcUSFURgWn64W0GjengBTmwtCQ7ZW1xHqy4w5hPVNa5cG09M5I8ZsjpeELmE3YOqPT09j6YFXZoKhWE112F9tH623TV_upl6T5-i2vUNP2u0hRJpteUVQFvskfQKWyE_yjNhp1BqqTlSrz-qjo');">
+                    </div>
+                    <div class="absolute bottom-0 left-0 p-4">
+                        <h2 class="text-white text-xl font-bold">Customer Risk Analysis</h2>
+                        <p class="text-slate-300 text-sm">Input metrics to assess churn probability.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Input Form Section -->
+            <div class="flex flex-col gap-4">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 pl-1">
+                    Metrics Input</h3>
+                <div
+                    class="flex flex-col gap-4 bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <!-- Customer ID -->
+                    <label class="flex flex-col gap-1.5">
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Customer ID</span>
+                        <div class="relative flex items-center">
+                            <span
+                                class="absolute left-3 text-slate-400 material-symbols-outlined text-[20px]">badge</span>
+                            <input
+                                class="w-full h-12 rounded-lg bg-slate-50 dark:bg-[#11161b] border border-slate-200 dark:border-slate-700 px-3 pl-10 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary placeholder:text-slate-400 dark:text-white transition-all"
+                                placeholder="e.g. CUST-8492" type="text" />
+                        </div>
+                    </label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Monthly Revenue -->
+                        <label class="flex flex-col gap-1.5">
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Revenue (MRR)</span>
+                            <div class="relative flex items-center">
+                                <span class="absolute left-3 text-slate-400 text-sm font-bold">$</span>
+                                <input
+                                    class="w-full h-12 rounded-lg bg-slate-50 dark:bg-[#11161b] border border-slate-200 dark:border-slate-700 px-3 pl-8 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary placeholder:text-slate-400 dark:text-white transition-all"
+                                    placeholder="0.00" type="number" />
+                            </div>
+                        </label>
+                        <!-- Days Since Login -->
+                        <label class="flex flex-col gap-1.5">
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Last Login</span>
+                            <div class="relative flex items-center">
+                                <span
+                                    class="absolute left-3 text-slate-400 material-symbols-outlined text-[20px]">schedule</span>
+                                <input
+                                    class="w-full h-12 rounded-lg bg-slate-50 dark:bg-[#11161b] border border-slate-200 dark:border-slate-700 px-3 pl-10 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary placeholder:text-slate-400 dark:text-white transition-all"
+                                    placeholder="Days" type="number" />
+                            </div>
+                        </label>
+                    </div>
+                    <!-- Contract Type Dropdown -->
+                    <label class="flex flex-col gap-1.5">
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Contract Type</span>
+                        <div class="relative">
+                            <select
+                                class="w-full h-12 rounded-lg bg-slate-50 dark:bg-[#11161b] border border-slate-200 dark:border-slate-700 px-3 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary dark:text-white appearance-none transition-all">
+                                <option>Month-to-Month</option>
+                                <option>Annual (1 Year)</option>
+                                <option>Biennial (2 Years)</option>
+                            </select>
+                            <span
+                                class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 material-symbols-outlined">expand_more</span>
+                        </div>
+                    </label>
+                    <!-- Support Tickets Slider -->
+                    <div class="pt-2">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Support Tickets
+                                (30d)</span>
+                            <span class="text-sm font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">3</span>
+                        </div>
+                        <input
+                            class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-primary"
+                            max="20" min="0" type="range" value="3" />
+                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                            <span>0</span>
+                            <span>10</span>
+                            <span>20+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Result Card (Simulated Output) -->
+            <div
+                class="mt-2 bg-gradient-to-br from-slate-800 to-slate-900 dark:from-[#1A222C] dark:to-[#11161b] rounded-xl p-5 border border-slate-700 shadow-lg relative overflow-hidden group">
+                <!-- Decorative background elements -->
+                <div
+                    class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-red-500/20 rounded-full blur-2xl group-hover:bg-red-500/30 transition-all duration-700">
+                </div>
+                <div class="flex items-start justify-between relative z-10">
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-bold uppercase tracking-wide border border-red-500/20 mb-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                            High Risk
+                        </div>
+                        <h4 class="text-slate-400 text-sm font-medium mb-1">Churn Probability</h4>
+                        <div class="text-4xl font-bold text-white tracking-tight">78<span
+                                class="text-2xl text-slate-500">%</span></div>
+                    </div>
+                    <!-- Circular Gauge Representation -->
+                    <div class="relative w-20 h-20 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle class="text-slate-700" cx="40" cy="40" fill="transparent" r="36"
+                                stroke="currentColor" stroke-width="8"></circle>
+                            <circle class="text-red-500" cx="40" cy="40" fill="transparent" r="36" stroke="currentColor"
+                                stroke-dasharray="226.2" stroke-dashoffset="50" stroke-linecap="round" stroke-width="8">
+                            </circle>
+                        </svg>
+                        <span class="material-symbols-outlined text-red-500 absolute text-3xl">warning</span>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-700/50">
+                    <p class="text-xs text-slate-400 mb-2 font-medium uppercase">Contributing Factors</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="inline-flex items-center gap-1 px-2 py-1 bg-slate-800 rounded border border-slate-700 text-xs text-slate-300">
+                            <span class="material-symbols-outlined text-[14px] text-red-400">arrow_upward</span> Low
+                            Usage
+                        </span>
+                        <span
+                            class="inline-flex items-center gap-1 px-2 py-1 bg-slate-800 rounded border border-slate-700 text-xs text-slate-300">
+                            <span class="material-symbols-outlined text-[14px] text-red-400">arrow_upward</span> High
+                            Tickets
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <!-- Action Button -->
+            <a href="explanation.html"
+                class="w-full mt-2 h-14 bg-primary hover:bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-lg">
+                <span class="material-symbols-outlined">analytics</span>
+                Predict Churn
+            </a>
+            <p class="text-center text-xs text-slate-500 dark:text-slate-600 mt-2">
+                Prediction based on ML model v2.4. Last trained 2h ago.
+            </p>
+        </main>
+        <!-- Bottom Tab Bar (Contextual for Mobile App) -->
+        <nav
+            class="sticky bottom-0 mt-4 border-t border-slate-200 dark:border-slate-800 bg-background-light dark:bg-background-dark pb-safe">
+            <div class="grid grid-cols-4 h-16">
+                <!-- Dashboard (Active) -->
+                <a class="flex flex-col items-center justify-center gap-1 text-primary" href="index.html">
+                    <span class="material-symbols-outlined fill-1" style="font-size: 24px;">dashboard</span>
+                    <span class="text-[10px] font-medium">Dashboard</span>
+                </a>
+                <!-- Predictions -->
+                <a class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary transition-colors"
+                    href="explanation.html">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">analytics</span>
+                    <span class="text-[10px] font-medium">Predictions</span>
+                </a>
+                <!-- System -->
+                <a class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary transition-colors"
+                    href="status.html">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">dns</span>
+                    <span class="text-[10px] font-medium">System</span>
+                </a>
+                <!-- Settings -->
+                <button
+                    class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">settings</span>
+                    <span class="text-[10px] font-medium">Settings</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+</body>
+
+</html>

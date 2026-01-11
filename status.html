@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>System Health Status</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1a2632", // Slightly lighter than background-dark for cards
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for log console */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white transition-colors duration-200">
+    <div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-20">
+        <!-- Top App Bar -->
+        <div
+            class="flex items-center justify-between p-4 sticky top-0 z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm">
+            <div class="w-12"></div> <!-- Spacer for centering -->
+            <h2 class="text-lg font-bold leading-tight tracking-tight">System Status</h2>
+            <div class="flex w-12 items-center justify-end">
+                <button
+                    class="flex items-center justify-center rounded-full h-10 w-10 hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 24px;">refresh</span>
+                </button>
+            </div>
+        </div>
+        <!-- Hero Status Section -->
+        <div class="flex flex-col items-center justify-center pt-6 pb-8 px-4">
+            <div class="relative flex items-center justify-center mb-6">
+                <!-- Outer Rings (Static representation of pulse) -->
+                <div class="absolute w-40 h-40 rounded-full border border-green-500/20 bg-green-500/5"></div>
+                <div class="absolute w-32 h-32 rounded-full border border-green-500/30 bg-green-500/10"></div>
+                <!-- Main Status Icon Container -->
+                <div
+                    class="relative w-24 h-24 rounded-full bg-gradient-to-b from-green-400 to-green-600 flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.3)]">
+                    <span class="material-symbols-outlined text-white" style="font-size: 48px;">check_circle</span>
+                </div>
+                <!-- Status Badge -->
+                <div
+                    class="absolute -bottom-2 bg-background-dark border border-gray-700 rounded-full px-3 py-1 flex items-center gap-1.5 shadow-lg">
+                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                    <span class="text-xs font-semibold text-white">100% Uptime</span>
+                </div>
+            </div>
+            <h1 class="text-2xl font-bold text-center mb-2">All Systems Operational</h1>
+            <p class="text-[#637588] dark:text-[#93adc8] text-sm font-medium text-center">Last updated: Just now</p>
+        </div>
+        <!-- Status Cards Grid -->
+        <div class="px-4 pb-2">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <!-- Card 1: FastAPI Backend -->
+                <div
+                    class="flex flex-col gap-3 rounded-xl p-5 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div class="p-2 rounded-lg bg-blue-500/10 text-blue-500">
+                            <span class="material-symbols-outlined" style="font-size: 24px;">api</span>
+                        </div>
+                        <span
+                            class="inline-flex items-center rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-500 ring-1 ring-inset ring-green-500/20">Online</span>
+                    </div>
+                    <div>
+                        <p
+                            class="text-[#637588] dark:text-[#93adc8] text-xs font-semibold uppercase tracking-wider mb-1">
+                            FastAPI Backend</p>
+                        <div class="flex items-baseline gap-2">
+                            <p class="text-xl font-bold">45ms</p>
+                            <span class="text-xs text-gray-500">latency</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2: Churn Model -->
+                <div
+                    class="flex flex-col gap-3 rounded-xl p-5 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div class="p-2 rounded-lg bg-purple-500/10 text-purple-500">
+                            <span class="material-symbols-outlined" style="font-size: 24px;">smart_toy</span>
+                        </div>
+                        <span
+                            class="inline-flex items-center rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-500 ring-1 ring-inset ring-green-500/20">Loaded</span>
+                    </div>
+                    <div>
+                        <p
+                            class="text-[#637588] dark:text-[#93adc8] text-xs font-semibold uppercase tracking-wider mb-1">
+                            Churn Model</p>
+                        <div class="flex items-baseline gap-2">
+                            <p class="text-xl font-bold">v2.4.1</p>
+                            <span class="text-xs text-gray-500">prod</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3: Database -->
+                <div
+                    class="flex flex-col gap-3 rounded-xl p-5 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div class="p-2 rounded-lg bg-orange-500/10 text-orange-500">
+                            <span class="material-symbols-outlined" style="font-size: 24px;">database</span>
+                        </div>
+                        <span
+                            class="inline-flex items-center rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-500 ring-1 ring-inset ring-green-500/20">Healthy</span>
+                    </div>
+                    <div>
+                        <p
+                            class="text-[#637588] dark:text-[#93adc8] text-xs font-semibold uppercase tracking-wider mb-1">
+                            PostgreSQL</p>
+                        <div class="flex items-baseline gap-2">
+                            <p class="text-xl font-bold">Connected</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Recent Activity Header -->
+        <div class="px-4 pt-6 pb-2 flex justify-between items-end">
+            <h3 class="text-lg font-bold leading-tight">Recent Activity</h3>
+            <button class="text-xs font-medium text-primary hover:text-primary/80">View Full Log</button>
+        </div>
+        <!-- Timeline / Log Console -->
+        <div class="px-4">
+            <div
+                class="rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 overflow-hidden">
+                <div class="grid grid-cols-[48px_1fr] gap-x-0 p-4">
+                    <!-- Item 1 -->
+                    <div class="flex flex-col items-center h-full">
+                        <div
+                            class="flex items-center justify-center w-8 h-8 rounded-full bg-green-500/10 text-green-500">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">check</span>
+                        </div>
+                        <div class="w-[1px] bg-gray-200 dark:bg-gray-700 h-full my-1"></div>
+                    </div>
+                    <div class="flex flex-col pb-6 pl-2">
+                        <p class="text-sm font-semibold text-[#111418] dark:text-white">Health check passed</p>
+                        <p class="text-[#637588] dark:text-[#93adc8] text-xs mt-0.5">GET /health • 200 OK • 10:02 AM</p>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="flex flex-col items-center h-full">
+                        <div class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-500/10 text-blue-500">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">memory</span>
+                        </div>
+                        <div class="w-[1px] bg-gray-200 dark:bg-gray-700 h-full my-1"></div>
+                    </div>
+                    <div class="flex flex-col pb-6 pl-2">
+                        <p class="text-sm font-semibold text-[#111418] dark:text-white">Model loaded to memory</p>
+                        <p class="text-[#637588] dark:text-[#93adc8] text-xs mt-0.5">System Event • 09:58 AM</p>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="flex flex-col items-center h-full">
+                        <div
+                            class="flex items-center justify-center w-8 h-8 rounded-full bg-orange-500/10 text-orange-500">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">link</span>
+                        </div>
+                        <div class="w-[1px] bg-gray-200 dark:bg-gray-700 h-full my-1"></div>
+                    </div>
+                    <div class="flex flex-col pb-6 pl-2">
+                        <p class="text-sm font-semibold text-[#111418] dark:text-white">Database connection established
+                        </p>
+                        <p class="text-[#637588] dark:text-[#93adc8] text-xs mt-0.5">Pool created • 09:57 AM</p>
+                    </div>
+                    <!-- Item 4 (End) -->
+                    <div class="flex flex-col items-center h-full">
+                        <div class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-500/10 text-gray-500">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">power_settings_new</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col pl-2">
+                        <p class="text-sm font-semibold text-[#111418] dark:text-white">System startup sequence
+                            initiated</p>
+                        <p class="text-[#637588] dark:text-[#93adc8] text-xs mt-0.5">Boot • 09:55 AM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Diagnostic Action -->
+        <div class="px-4 mt-6">
+            <button
+                class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-3.5 px-4 rounded-lg shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                <span class="material-symbols-outlined" style="font-size: 20px;">build</span>
+                Run Full Diagnostics
+            </button>
+        </div>
+        <!-- Bottom Spacer -->
+        <div class="h-8"></div>
+        <!-- Bottom Navigation -->
+        <div
+            class="fixed bottom-0 left-0 w-full bg-white dark:bg-[#151f28] border-t border-gray-200 dark:border-gray-800 pb-safe">
+            <div class="grid grid-cols-4 h-16">
+                <!-- Dashboard -->
+                <a class="flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-primary transition-colors"
+                    href="index.html">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">dashboard</span>
+                    <span class="text-[10px] font-medium">Dashboard</span>
+                </a>
+                <!-- Predictions -->
+                <a class="flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-primary transition-colors"
+                    href="explanation.html">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">analytics</span>
+                    <span class="text-[10px] font-medium">Predictions</span>
+                </a>
+                <!-- System (Active) -->
+                <button class="flex flex-col items-center justify-center gap-1 text-primary">
+                    <span class="material-symbols-outlined fill-current" style="font-size: 24px;">dns</span>
+                    <span class="text-[10px] font-medium">System</span>
+                </button>
+                <!-- Settings -->
+                <button
+                    class="flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">settings</span>
+                    <span class="text-[10px] font-medium">Settings</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

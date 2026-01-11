@@ -1,0 +1,8 @@
+__pycache__
+.venv
+.git
+.gitignore
+models/*.pkl
+models/*.json
+models/*.png
+*.bat
